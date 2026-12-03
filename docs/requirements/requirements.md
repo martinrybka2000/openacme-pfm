@@ -1,11 +1,11 @@
 # Requirements (V2.0)
 
-Status: **draft**. Working requirements for the V2.0 redesign, distilled from the V1.0 master's thesis and project notes.
+Status: **draft**. Working requirements for the V2.0 redesign, distilled from the V1.0 master's thesis and ongoing hardware/architecture research.
 
 ## Goals
 
 - Rebuild the V1.0 single-phase power quality meter as a modular, open-source platform.
-- Fix the V1.0 limitations: 128 kB flash ceiling, shunt thermal drift, MII/RMII pin conflict, no HMI, no storage.
+- Fix the V1.0 limitations: 128 kB flash ceiling, shunt thermal drift, MII/RMII pin conflict, no HMI, no local storage.
 - Informational, best-effort alignment with **IEC 61000-4-30 Class S** (the less strict of the two classes) — not a formal certification target.
 
 ## Non-functional requirements
@@ -18,18 +18,25 @@ Status: **draft**. Working requirements for the V2.0 redesign, distilled from th
 
 ### Hardware architecture
 
-- **REQ-HW-01** Two-board split (exact KiCad split TBD):
-  - **Control board** — MCU, power, Ethernet/Modbus, HMI, SD, external flash + EEPROM.
-  - **Measurement board** — swappable: 1-phase or 3-phase; series (shunt) or non-invasive (CT / Rogowski).
-- **REQ-HW-02** Isolated, high-rate sigma-delta acquisition.
-- **REQ-HW-03** External Flash (QSPI) (if needed) + dedicated EEPROM (fixes the V1.0 flash limit).
-- **REQ-HW-04** Power (split across boards, exact placement TBD): 24 V DC on the control board; USB-C for configuration/initial bring-up; optional transformer-fed supply from the measured phase.
+- **REQ-HW-01** Two-board modular split connected via a Goldpin header (`5V`, `GND`, `SPI`, `I2C`, control/sync GPIOs):
+  - **Control Board (`Main PCB`)** — `ESP32-S3` / `ESP32-S31` MCU (universal `WROOM-1` footprint), USB-C, SD card slot (SDMMC), status LEDs, 3.3 V LDO, plus optional Ethernet PHY (`RMII`, `ESP32-S31`), RS485 PHY, OLED, and buttons.
+  - **Measurement Board (`ADC PCB`)** — swappable front-end in four variants:
+    - 1-phase shunt (`ADE9112`)
+    - 3-phase shunt (`3× ADE9112` daisy-chain + optional 4th `ADE9112` for Neutral–Earth)
+    - 1-phase CT / Rogowski (`ADEMA124` + `ISOW7740` + `ISO6731`)
+    - 3-phase CT / Rogowski (`ADEMA127` + `ISOW7740` + `ISO6731`)
+- **REQ-HW-02** Isolated, high-rate sigma-delta acquisition (`32 kSps` on `ADE9112`; up to `64 kSps` on `ADEMA124/127`).
+- **REQ-HW-03** Storage & identification: **SD card slot over SDMMC (FAT)** on the Control Board for measurement logging (replacing external QSPI Flash), plus a **safe-side I2C EEPROM** on each Measurement Board storing board variant ID and calibration constants.
+- **REQ-HW-04** Multi-source 5 V power ORed via Schottky diodes (`SS24F-DC`) with separate local 3.3 V LDOs per board:
+  - USB-C 5 V with `TCPP01-M12` protection on the Control Board (bench bring-up / config).
+  - Optional `230 V AC → 5 V DC` module (`IRM-05-5` or `AMEM5-5S277HAVZ`) on the Measurement Board.
+  - Optional isolated `24 V DC → 5 V DC` flyback (`LT8306`) on the Measurement Board (never sharing mains potential).
 - **REQ-HW-05** DIN-rail enclosure with normalized mounting.
 
 ### Peripherals / HMI
 
-- **REQ-HMI-01** OLED + buttons menu (restores the V1.0 plan).
-- **REQ-HMI-02** SD-card slot for measurement logging (feasibility TBD).
+- **REQ-HMI-01** OLED (`SPI / I2C`) + buttons menu (optional population on Control Board, restoring the V1.0 plan).
+- **REQ-HMI-02** SD-card slot over SDMMC (FAT filesystem) for local measurement logging and PQDIF recording.
 
 ### Measurement
 
@@ -40,21 +47,22 @@ Status: **draft**. Working requirements for the V2.0 redesign, distilled from th
 
 ### Communication
 
-- **REQ-C-01** Modbus TCP (configuration + readout).
-- **REQ-C-02** Modbus RTU / RS485 (hardware).
+- **REQ-C-01** Modbus TCP (configuration + readout, over WiFi or `ESP32-S31` RMII Ethernet).
+- **REQ-C-02** Modbus RTU / RS485 (optional RS485 PHY on Control Board).
 - **REQ-C-03** PQDIF export (IEEE 1159.3).
-- **REQ-C-04** WiFi on a separate board variant with an ESP (instead of the STM32), sharing a maximally portable firmware core.
+- **REQ-C-04** WiFi built in across all Control Boards (`ESP32-S3` WiFi-only or `ESP32-S31` WiFi + Ethernet).
 
 ### Firmware
 
-- **REQ-FW-01** Maximally portable firmware: a shared, hardware-independent core with a thin hardware-abstraction layer, so the STM32 and ESP variants differ only in hardware-specific code.
+- **REQ-FW-01** Unified **ESP-IDF** firmware supporting both `ESP32-S3` (WiFi) and `ESP32-S31` (WiFi + RMII Ethernet) builds, auto-detecting the attached Measurement Board via I2C EEPROM.
 
 ### Host software
 
 - **REQ-SW-01** Desktop configuration app speaking Modbus (stack TBD).
 
-## Open decisions (see ADRs)
+## Open decisions
 
-- ADC architecture: ADI ADE9112/ADEMA (SPI) vs TI AMC (DFSDM) — see `docs/architecture/adr/0001-adc-architecture.md`.
-- Which MCU(s) to use
+- Final 3.3 V LDO part selection & power budget verification (see `docs/architecture/adr/0004-power-architecture.md`).
+- Analog input anti-aliasing / EMI filtering on measurement channels.
+- RS485 transceiver selection and SDMMC wiring details.
 - Host app language/stack.

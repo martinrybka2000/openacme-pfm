@@ -34,13 +34,13 @@ V1.0 used TI **AMC3336** (voltage) and **AMC3306M25** (current) isolated sigma-d
     - **Cons:** no isolation
 
 - **Shunt**
-  - $\color{green}{\text{3x ADE9112}}$
+  - $\color{green}{\text{3x ADE9112}}$ (plus optional 4th `ADE9112` for Neutral–Earth / leakage monitoring)
     - **Pros:** isolated, SPI chain, internal synchronisation
     - **Cons:** ~32 kSps, problems with supply
 
 ## Consequences
 
-- If ADI-SPI: measurement board is passive (ADC only); the control MCU can be smaller/slower.
-- Isolation budget moves outside the ADC for ADEMA.
+- If ADI-SPI: measurement board is passive (ADC + isolation only); the control MCU does not need DFSDM (enabling the migration to **ESP32-S3 / ESP32-S31** — see [ADR-0003](0003-mcu-selection.md)).
+- Isolation budget moves outside the ADC for ADEMA (see [ADR-0002](0002-isolation-architecture.md)).
 - Sample rate drops vs V1.0 (78 kSps).
-- Isolation of power supply and SPI is needed
+- Isolation of power supply and SPI is needed for ADEMA124/127.

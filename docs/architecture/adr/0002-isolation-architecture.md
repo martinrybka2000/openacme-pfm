@@ -69,6 +69,9 @@ and higher SPI headroom. Cost is also expected to be lower.
 - Measurement board stays passive (ADC + isolation), no MCU — consistent with ADR-0001.
 - The isolated 3.3 V should still be followed by a low-noise LDO before AVDD/IOVDD
   for best 24-bit accuracy.
+- The measurement-board I2C identification EEPROM connects to the unisolated inter-board
+  header and **must stay on the safe (SELV) side** — never connect it to `ISOW7740`'s
+  isolated 3.3 V output (see [ADR-0004](0004-power-architecture.md)).
 - Proposed pin mapping:
   - `ISOW7740` (fwd): SCLK, MOSI, CS, STDBY
   - `ISO6731` (fwd): RESET; (rev): MISO
