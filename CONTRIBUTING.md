@@ -20,7 +20,7 @@ Thanks for your interest! This project is open hardware + open software under **
 
 - Public-facing content (docs, code comments, commit messages) is in **English**.
 - Firmware: C/C++ built with **ESP-IDF** (`idf.py` / CMake) for `ESP32-S3` and `ESP32-S31`.
-- Hardware: KiCad 9. Keep one KiCad project per board under `hardware/`.
+- Hardware: KiCad 10. Keep one KiCad project per board under `hardware/` (use Design Variants for optional population and `lib/` / PCB Design Blocks for shared circuitry).
 - Document architectural decisions as ADRs in `docs/architecture/adr/`.
 
 ## Licence

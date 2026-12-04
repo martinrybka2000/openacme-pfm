@@ -16,7 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version
 
 ### Changed
 
-- Updated `README.md`, `hardware/README.md`, `CONTRIBUTING.md`, `docs/requirements/requirements.md`, `docs/roadmap.md`, `docs/user-guide/building.md`, `docs/architecture/adr/0001-adc-architecture.md`, and `docs/architecture/adr/0002-isolation-architecture.md` to reflect the ESP32-S3/S31 architecture and power/sensor research.
+- Updated `README.md`, `hardware/README.md`, `CONTRIBUTING.md`, `docs/requirements/requirements.md`, `docs/roadmap.md`, `docs/user-guide/building.md`, `docs/architecture/adr/0001-adc-architecture.md`, and `docs/architecture/adr/0002-isolation-architecture.md` to reflect the ESP32-S3/S31 architecture, KiCad 10 workflow (Design Variants & PCB Design Blocks), and power/sensor research.
 
 ## [0.1.0] - TBD
 
