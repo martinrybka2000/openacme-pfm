@@ -1,0 +1,9 @@
+EESchema-DOCLIB  Version 2.0
+#
+$CMP KC2016Z16.3840C1KX00
+D Standard Clock Oscillators Clock Oscillator,2.0x1.6x0.8mm size, CMOS, 16.3840MHz, 1.8, 2.5, 3.3V Compatible, +/-20ppm (-40 - +85C)
+K
+F 
+$ENDCMP
+#
+#End Doc Library

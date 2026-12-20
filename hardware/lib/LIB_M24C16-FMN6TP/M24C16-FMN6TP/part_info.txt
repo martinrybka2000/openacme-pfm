@@ -1,0 +1,9 @@
+Manufacturer=STMicroelectronics
+PartNumber=M24C16-FMN6TP
+PartCategory=Integrated Circuit
+PackageCategory=Small Outline Packages
+PinCount=8
+Version=3.1
+Released=2022-08-29 04:07:06
+Downloaded=2026-12-17 16:31:33
+3D=Y

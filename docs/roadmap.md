@@ -8,14 +8,17 @@ Checkboxes reflect the current plan; see also the GitHub issues and `docs/archit
   - [x] Research isolation for SPI and ADCs power supply (see [ADR-0002](architecture/adr/0002-isolation-architecture.md))
 - [x] Research Rogowski coils, CTs, and $0.5\text{ m}\Omega$ shunts (see [Current sensors](architecture/current-sensors.md))
 - [x] Sketch hardware block diagrams for Main PCB and all 4 ADC PCB variants (see [System overview](architecture/system-overview.md))
-- [ ] AC measurement signal filtering
+- [x] AC measurement signal filtering (`7.23 kHz` C0G RC anti-aliasing filters for `ADE9112` shunt & voltage divider)
+- [x] Complete `adc-1f-shunt` KiCad 10 schematic, shared sheets, BOM, and PDF export
+- [ ] Route `adc-1f-shunt` PCB layout
 
 ## Power
 
-- [x] Research 24 V → 5 V converters (`LT8306` isolated flyback, `TSR1-2450`) and 230 V AC → 5 V (`IRM-05-5`, `AMEM5-5S277HAVZ`) (see [ADR-0004](architecture/adr/0004-power-architecture.md))
-- [x] Research USB-C 5 V supply (`TCPP01-M12`) and Schottky diode ORing (`SS24F-DC`)
-- [x] Research supply filtering / protection options
-- [ ] Determine exact Control & Measurement board current budgets and select 3.3 V LDOs
+- [x] Research 24 V → 5 V (`LT8306` isolated flyback) and 230 V AC → 5 V (`IRM-05-5`) supplies (see [ADR-0004](architecture/adr/0004-power-architecture.md))
+- [x] Research USB-C 5 V supply (`TCPP01-M12`) and Schottky diode ORing
+- [x] Design & simulate `LT8306` isolated flyback (snubber, EMI filter, preload) and `IRM-05-5` AC input fusing
+- [x] Select Measurement Board 3.3 V LDO and I2C EEPROM
+- [ ] Determine exact Control Board (`Main PCB`) current budget and select 3.3 V regulator
 
 ## MCU
 
@@ -26,7 +29,8 @@ Checkboxes reflect the current plan; see also the GitHub issues and `docs/archit
 
 - [x] Evaluate USB-C OTG and SD card (SDMMC + FAT) feasibility
 - [x] Decide on RS485 Modbus RTU (optional population on Main PCB)
-- [ ] Select RS485 transceiver and finalize SDMMC / OLED / Goldpin header wiring in KiCad
+- [x] Finalize 26-pin IDC inter-board connector (`61202621621`) pinout with interleaved `GNDD` and `ADC_DETECT`
+- [ ] Select RS485 transceiver and finalize Main PCB KiCad schematic (SDMMC / OLED / Ethernet / USB-C)
 
 ## Software
 

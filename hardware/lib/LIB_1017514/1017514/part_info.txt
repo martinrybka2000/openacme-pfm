@@ -1,0 +1,9 @@
+Manufacturer=Phoenix Contact
+PartNumber=1017514
+PartCategory=Connector
+PackageCategory=Other
+PinCount=2
+Version=4.2
+Released=2019-10-29 12:26:51
+Downloaded=2026-12-06 15:47:39
+3D=Y

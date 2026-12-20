@@ -1,0 +1,9 @@
+Manufacturer=Bel Circuit Protection
+PartNumber=0HAAL1000-01
+PartCategory=Fuse
+PackageCategory=Other
+PinCount=2
+Version=2.1
+Released=2024-12-18 13:21:10
+Downloaded=2026-12-20 17:01:21
+3D=Y

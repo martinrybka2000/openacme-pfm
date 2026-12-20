@@ -1,0 +1,23 @@
+EESchema-LIBRARY Version 2.3
+#encoding utf-8
+#SamacSys ECAD Model 1017514
+#/1474918/2/2.50/2/2/Connector
+DEF 1017514 J 0 30 Y Y 1 F N
+F0 "J" 650 300 50 H V L CNN
+F1 "1017514" 650 200 50 H V L CNN
+F2 "1017514" 650 100 50 H I L CNN
+F3 "" 650 0 50 H I L CNN
+F4 "TDPT 4/ 2-SC-6,35-ZB - Printed circuit board terminal, nominal current: 41 A, rated voltage (III/2): 1000 V, nominal cross section: 4 mm<sup>2</sup>, number of potentials: 2, number of rows: 1, number of positions per row: 2, product range: TDPT 4/..-SC, pitch: 6.35 mm, connection method: Screw connection with tension sleeve, screw head form: L Slotted, mounting: Wave soldering, conductor/PCB connection direction: 0 , color: green, Pin layout: Zigzag pinning W, Solder pin [P]: 3.5 mm, number of solder pins" 650 -100 50 H I L CNN "Description"
+F5 "23.6" 650 -200 50 H I L CNN "Height"
+F6 "651-1017514" 650 -300 50 H I L CNN "Mouser Part Number"
+F7 "https://www.mouser.co.uk/ProductDetail/Phoenix-Contact/1017514?qs=F5EMLAvA7IBNXXt%252B4%252BYDIg%3D%3D" 650 -400 50 H I L CNN "Mouser Price/Stock"
+F8 "Phoenix Contact" 650 -500 50 H I L CNN "Manufacturer_Name"
+F9 "1017514" 650 -600 50 H I L CNN "Manufacturer_Part_Number"
+DRAW
+X 1 1 0 0 200 R 50 50 0 0 P
+X 2 2 800 0 200 L 50 50 0 0 P
+P 5 0 1 6 200 100 600 100 600 -100 200 -100 200 100 N
+ENDDRAW
+ENDDEF
+#
+#End Library

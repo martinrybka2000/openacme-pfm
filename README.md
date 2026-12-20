@@ -13,7 +13,9 @@ An open-source **power quality meter** for AC installations. It measures voltage
 
 🚧 **V2.0 — under development.**
 
-The V1.0 single-board prototype (the basis of my master's thesis) is preserved **as-is** in [`v1.0/`](v1.0/) for reference only — no cleanup, no support.
+- First Measurement Board schematic & BOM (`adc-1f-shunt`) + shared power/EEPROM/IDC sheets are complete in KiCad 10 ([hardware/](hardware/README.md)).
+- PCB layout, Control Board (`Main PCB`), and ESP-IDF firmware are next (see [Roadmap](docs/roadmap.md)).
+- The V1.0 single-board prototype (the basis of my master's thesis) is preserved **as-is** in [`v1.0/`](v1.0/) for reference only — no cleanup, no support.
 
 ## What it measures
 
@@ -30,15 +32,15 @@ The V1.0 single-board prototype (the basis of my master's thesis) is preserved *
 - **Two boards:** a reusable _control board_ (`Main PCB`: `ESP32-S3` / `ESP32-S31`, USB-C, SDMMC SD card, LEDs, plus optional Ethernet PHY, RS485, OLED, buttons) + swappable _measurement board_ (`ADC PCB`: 1-phase or 3-phase; shunt via `ADE9112`, or CT/Rogowski via `ADEMA124/127` + `ISOW7740`/`ISO6731`, plus I2C identification EEPROM).
 - **Isolated sigma-delta** acquisition over SPI (`32 kSps` on `ADE9112`, up to `64 kSps` on `ADEMA124/127`).
 - **Comms:** WiFi (`ESP32-S3/S31`), Ethernet RMII (`ESP32-S31`), Modbus TCP, optional Modbus RTU/RS485, PQDIF (IEEE 1159.3).
-- **Power:** 5 V Schottky-ORed bus (`SS24F-DC`) from USB-C (`TCPP01-M12`), optional isolated `24 V DC → 5 V` flyback (`LT8306`), and optional `230 V AC → 5 V` module (`IRM-05-5` / `AMEM5-5S277HAVZ`), with local 3.3 V LDOs per board.
-- **Mechanical:** DIN-rail enclosure.
+- **Power:** 5 V Schottky-ORed bus from USB-C (`TCPP01-M12`), optional isolated `24 V DC → 5 V` flyback (`LT8306`), and optional `230 V AC → 5 V` module (`IRM-05-5`), with local 3.3 V LDOs per board.
+- **Mechanical:** DIN-rail enclosure; boards linked via a keyed 26-pin IDC cable.
 - **Measurements:** FFT and other power-quality parameters (voltage dips/swells, flicker).
 
 ## Repository layout
 
 ```
 docs/          Requirements, architecture (ADRs), sensor notes, protocol specs, user guide
-hardware/      KiCad projects (control-board, measurement-board) + enclosure
+hardware/      KiCad 10 projects (control-board, measurement-board, shared-sheets, lib) + enclosure
 firmware/      Embedded C/C++ (ESP-IDF for ESP32-S3 / ESP32-S31)
 software/      Desktop configuration app (Modbus)
 tools/         Calibration and data-processing scripts

@@ -1,46 +1,40 @@
-# ADR-0001: ADC architecture — TI AMC/DFSDM vs ADI ADE91xx/ADEMA (SPI)
+# ADR-0001: ADC architecture — TI AMC/DFSDM vs ADI ADE9112 / ADEMA12x (SPI)
 
-- Status: **proposed**
-- Date: TBD
+- Status: **accepted**
+- Date: 2026-12-03
 
 ## Context
 
-V1.0 used TI **AMC3336** (voltage) and **AMC3306M25** (current) isolated sigma-delta modulators fed into the STM32H750 **DFSDM** peripheral at 78.125 kSps. For V2.0 we want a swappable measurement board and possibly a cheaper MCU without DFSDM.
+V1.0 used TI **AMC3336** (voltage) and **AMC3306M25** (current) isolated sigma-delta modulators connected to the STM32H750 **DFSDM** peripheral at `78.125 kSps`. For V2.0 we need a swappable Measurement Board (`ADC PCB`) covering 1-phase and 3-phase installations (both shunt and CT/Rogowski front-ends) without locking the Control Board MCU to a hardware DFSDM peripheral.
 
 ## Options
 
-### 1 phase
+### 1-Phase Front-Ends
 
-- **Rogowski or CT**
-  - $\color{green}{\text{ADEMA124}}$
-    - **Pros:** ~64 kSps, internal rogowski integrator, one chip,
-    - **Cons:** no isolation, 2 channels unused
-- **Shunt**
-  - TI AMC
-    - **Pros:** ~78 kSps,
-    - **Cons:** needs DFSDM, two chips (one for current, one for voltage),
-  - $\color{green}{\text{ADE9112 }}$
-    - **Pros:** isolated, one chip,
-    - **Cons:** ~32 kSps, problems with supply
+| Topology | Candidate | Sample Rate | Key Pros | Key Cons | Status |
+| :--- | :--- | :---: | :--- | :--- | :---: |
+| **Shunt** | TI `AMC3336` + `AMC3306M25` | `~78 kSps` | Highest sample rate | Requires host DFSDM; two separate ICs per phase | Rejected |
+| **Shunt** | **ADI `ADE9112`** | `~32 kSps` | Integrated galvanic isolation (signal + power); single chip per phase; SPI | Lower sample rate than V1.0; limited distributor stock | **Selected** |
+| **CT / Rogowski** | **ADI `ADEMA124`** | `~64 kSps` | Single chip; built-in digital Rogowski integrator & HPF; SPI | External isolation required; 2 channels unused in 1-phase | **Selected** |
 
-### 3 phase
+### 3-Phase Front-Ends
 
-- **Rogowski or CT**
-  - ADEMA124 + ADE 9113
-    - **Pros:** isolated, SPI chain, internal synchronisation, internal rogowski integrator
-    - **Cons:** ~32 kSps, two chips, in 9113 the third current channel would be used for voltage measurement
-  - $\color{green}{\text{ADEMA127}}$
-    - **Pros:** ~64 kSps, one chip, SPI chain, internal synchronisation, internal rogowski integrator, same footprint as ADEMA124.
-    - **Cons:** no isolation
+| Topology | Candidate | Sample Rate | Key Pros | Key Cons | Status |
+| :--- | :--- | :---: | :--- | :--- | :---: |
+| **Shunt** | **3× `ADE9112`** *(+ optional 4th for `N–PE`)* | `~32 kSps` | Integrated isolation; SPI daisy-chain; internal synchronization | Lower sample rate; limited distributor stock | **Selected** |
+| **CT / Rogowski** | `ADEMA124` + `ADE9113` | `~32 kSps` | SPI daisy-chain; built-in Rogowski integrator | Two mixed ICs; 3rd current channel repurposed for voltage | Rejected |
+| **CT / Rogowski** | **ADI `ADEMA127`** | `~64 kSps` | Single 7-channel chip; SPI; built-in Rogowski integrator; same footprint family as `ADEMA124` | External isolation required | **Selected** |
 
-- **Shunt**
-  - $\color{green}{\text{3x ADE9112}}$ (plus optional 4th `ADE9112` for Neutral–Earth / leakage monitoring)
-    - **Pros:** isolated, SPI chain, internal synchronisation
-    - **Cons:** ~32 kSps, problems with supply
+## Decision
+
+Adopt **ADI SPI-based metrology ADCs** across all V2.0 Measurement Boards:
+
+- **Shunt boards:** `ADE9112` (1× for 1-phase, 3× daisy-chained + optional 4th `N–PE` for 3-phase).
+- **CT / Rogowski boards:** `ADEMA124` (1-phase) and `ADEMA127` (3-phase), paired with external digital/power isolation.
 
 ## Consequences
 
-- If ADI-SPI: measurement board is passive (ADC + isolation only); the control MCU does not need DFSDM (enabling the migration to **ESP32-S3 / ESP32-S31** — see [ADR-0003](0003-mcu-selection.md)).
-- Isolation budget moves outside the ADC for ADEMA (see [ADR-0002](0002-isolation-architecture.md)).
-- Sample rate drops vs V1.0 (78 kSps).
-- Isolation of power supply and SPI is needed for ADEMA124/127.
+- Decimation and Rogowski integration move into the ADC, removing the **DFSDM** requirement from the host MCU and enabling the move to **ESP32-S3 / ESP32-S31** (see [ADR-0003](0003-mcu-selection.md)).
+- Measurement boards remain passive front-ends (ADC + isolation + power + ID EEPROM) behind a unified 26-pin IDC interface.
+- `ADEMA124/127` boards require external SPI + power isolation (see [ADR-0002](0002-isolation-architecture.md)).
+- Sample rate drops from `78.125 kSps` (V1.0) to `32 kSps` (`ADE9112`) / `64 kSps` (`ADEMA124/127`), which still comfortably covers harmonic analysis through the 50th harmonic (IEC 61000-4-7).

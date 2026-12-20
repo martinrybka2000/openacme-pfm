@@ -1,0 +1,9 @@
+EESchema-DOCLIB  Version 2.0
+#
+$CMP SRF3225TP-501Y
+D CMC,3.2x2.5x2.2mm,500+/-25%,2A,shd
+K
+F 
+$ENDCMP
+#
+#End Doc Library

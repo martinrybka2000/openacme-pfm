@@ -1,0 +1,9 @@
+Manufacturer=Eaton
+PartNumber=SDCL1V4020-100M-R
+PartCategory=Inductor
+PackageCategory=Other
+PinCount=2
+Version=1.15
+Released=2022-04-07 05:03:54
+Downloaded=2026-12-15 18:38:37
+3D=Y

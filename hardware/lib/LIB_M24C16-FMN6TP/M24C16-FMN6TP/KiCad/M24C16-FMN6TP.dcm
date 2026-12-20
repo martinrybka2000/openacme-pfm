@@ -1,0 +1,9 @@
+EESchema-DOCLIB  Version 2.0
+#
+$CMP M24C16-FMN6TP
+D EEPROM Serial-I2C 16K-bit 2K x 8 1.8V/2.5V/3.3V/5V 8-Pin SO N T/R
+K
+F 
+$ENDCMP
+#
+#End Doc Library

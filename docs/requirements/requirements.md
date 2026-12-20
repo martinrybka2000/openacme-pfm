@@ -18,7 +18,7 @@ Status: **draft**. Working requirements for the V2.0 redesign, distilled from th
 
 ### Hardware architecture
 
-- **REQ-HW-01** Two-board modular split connected via a Goldpin header (`5V`, `GND`, `SPI`, `I2C`, control/sync GPIOs):
+- **REQ-HW-01** Two-board modular split connected via a keyed 26-pin IDC header (`5V`, `GNDD`, `SPI`, `I2C`, control/sync GPIOs, `ADC_DETECT`):
   - **Control Board (`Main PCB`)** — `ESP32-S3` / `ESP32-S31` MCU (universal `WROOM-1` footprint), USB-C, SD card slot (SDMMC), status LEDs, 3.3 V LDO, plus optional Ethernet PHY (`RMII`, `ESP32-S31`), RS485 PHY, OLED, and buttons.
   - **Measurement Board (`ADC PCB`)** — swappable front-end in four variants:
     - 1-phase shunt (`ADE9112`)
@@ -27,9 +27,9 @@ Status: **draft**. Working requirements for the V2.0 redesign, distilled from th
     - 3-phase CT / Rogowski (`ADEMA127` + `ISOW7740` + `ISO6731`)
 - **REQ-HW-02** Isolated, high-rate sigma-delta acquisition (`32 kSps` on `ADE9112`; up to `64 kSps` on `ADEMA124/127`).
 - **REQ-HW-03** Storage & identification: **SD card slot over SDMMC (FAT)** on the Control Board for measurement logging (replacing external QSPI Flash), plus a **safe-side I2C EEPROM** on each Measurement Board storing board variant ID and calibration constants.
-- **REQ-HW-04** Multi-source 5 V power ORed via Schottky diodes (`SS24F-DC`) with separate local 3.3 V LDOs per board:
+- **REQ-HW-04** Multi-source 5 V power ORed via Schottky diodes with separate local 3.3 V LDOs per board:
   - USB-C 5 V with `TCPP01-M12` protection on the Control Board (bench bring-up / config).
-  - Optional `230 V AC → 5 V DC` module (`IRM-05-5` or `AMEM5-5S277HAVZ`) on the Measurement Board.
+  - Optional `230 V AC → 5 V DC` module (`IRM-05-5`) with mains input fuse on the Measurement Board.
   - Optional isolated `24 V DC → 5 V DC` flyback (`LT8306`) on the Measurement Board (never sharing mains potential).
 - **REQ-HW-05** DIN-rail enclosure with normalized mounting.
 
@@ -62,7 +62,6 @@ Status: **draft**. Working requirements for the V2.0 redesign, distilled from th
 
 ## Open decisions
 
-- Final 3.3 V LDO part selection & power budget verification (see `docs/architecture/adr/0004-power-architecture.md`).
-- Analog input anti-aliasing / EMI filtering on measurement channels.
-- RS485 transceiver selection and SDMMC wiring details.
+- Control Board (`Main PCB`) 3.3 V regulator sizing and USB-C `TCPP01-M12` schematic.
+- RS485 transceiver selection and Control Board SDMMC / OLED / Ethernet wiring.
 - Host app language/stack.

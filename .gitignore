@@ -24,11 +24,55 @@ compile_commands.json
 
 # ---- KiCad ----
 *-backups/
+.history/
 *.kicad_prl
 *.kicad_sch-bak
 *.kicad_pcb-bak
+*.lck
+*.bak
 fp-info-cache
 __pycache__/
+
+# Non-KiCad EDA exports inside downloaded vendor component packs
+hardware/lib/**/Allegro/
+hardware/lib/**/Altair/
+hardware/lib/**/Altium/
+hardware/lib/**/CADSTAR/
+hardware/lib/**/Capture/
+hardware/lib/**/CircuitStudio/
+hardware/lib/**/CR-5000/
+hardware/lib/**/CR-8000/
+hardware/lib/**/DEHDL/
+hardware/lib/**/DesignSpark PCB/
+hardware/lib/**/DesignSpark PCB PRO/
+hardware/lib/**/DipTrace/
+hardware/lib/**/EAGLE/
+hardware/lib/**/Easy-PC/
+hardware/lib/**/EasyEDA/
+hardware/lib/**/eCADSTAR/
+hardware/lib/**/OrCAD_Allegro16/
+hardware/lib/**/PADS/
+hardware/lib/**/Proteus/
+hardware/lib/**/Pulsonix/
+hardware/lib/**/Quadcept/
+hardware/lib/**/SOLIDWORKS PCB/
+hardware/lib/**/TARGET 3001!/
+hardware/lib/**/xDX Designer/
+hardware/lib/**/Xpedition/
+hardware/lib/**/*.epw
+hardware/lib/**/How_To_Use_Models.pdf
+hardware/lib/**/how-to-import.htm
+
+# Ignore ~250 MB of unused Wurth WR-BHD 3D STEP models (keep only used 61202621621)
+hardware/lib/KiCad_WR-BHD (rev26c)/3dmodels/**/*.step
+!hardware/lib/KiCad_WR-BHD (rev26c)/3dmodels/**/J_Wurth_WR-BHD_61202621621.step
+
+# ---- LTspice ----
+*.raw
+*.fft
+*.imp
+*.log
+*.net
 
 # ---- Python ----
 __pycache__/

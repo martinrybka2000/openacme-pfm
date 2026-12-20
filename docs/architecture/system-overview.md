@@ -13,7 +13,7 @@ Built around a universal **`WROOM-1`** footprint supporting two build configurat
 - **`ESP32-S31-WROOM-1`** (full variant): enables **RMII** to drive an external `Ethernet PHY` (`Eth mag + RJ45`) in addition to WiFi.
 - **`ESP32-S3-WROOM-1`** (WiFi-only variant): leaves the Ethernet PHY section unpopulated.
 
-Base blocks: `ESP32-S3/S31`, `USB-C + safety (TCPP01-M12)`, `LDO 3V3`, `SD card slot` (SDMMC / FAT), `LEDs`, `Goldpin connector`.  
+Base blocks: `ESP32-S3/S31`, `USB-C + safety (TCPP01-M12)`, `LDO 3V3`, `SD card slot` (SDMMC / FAT), `LEDs`, `26-pin IDC connector` *(labelled `Goldpin connector` in the block sketches below)*.  
 Optional blocks (purple): `Ethernet-PHY` + `Eth mag + RJ45`, `RS485 PHY` + `Conn` (Modbus RTU), `OLED`, `Buttons`.
 
 ![Main PCB block diagram](img/main-pcb.jpg)
@@ -22,13 +22,13 @@ Optional blocks (purple): `Ethernet-PHY` + `Eth mag + RJ45`, `RS485 PHY` + `Conn
 
 ## Measurement Board (`ADC PCB`) variants
 
-All measurement boards share a common safe-side interface (`Goldpin connector`), carry an I2C `EEPROM` storing board type and calibration constants, and can optionally host mains (`230 V AC -> 5 V DC`) and isolated (`24 V DC -> 5 V DC`) power modules ORed via Schottky diodes (see [ADR-0004](adr/0004-power-architecture.md)).
+All measurement boards share a common safe-side **26-pin IDC interface**, carry an I2C `EEPROM` storing board type and calibration constants, and can optionally host mains (`230 V AC -> 5 V DC`) and isolated (`24 V DC -> 5 V DC`) power modules ORed via Schottky diodes (see [ADR-0004](adr/0004-power-architecture.md)).
 
 ### 1. Shunt variants (`ADE9112`)
 
 `ADE9112` integrates galvanic isolation (signal + power) internally, so the safe-side `LDO 3V3` powers the digital side of the ADC(s) and the `EEPROM`:
 
-- **1-phase shunt:** single `ADE9112`, voltage divider (`Neutral`–`Line`), series shunt in `Line`, `SPI`, `Reset, IRQ, ZX`.
+- **1-phase shunt:** single `ADE9112`, voltage divider (`Neutral`–`Line`), series shunt in `Line`, `SPI`, `Reset, IRQ, ZX` — [Schematic PDF](../../hardware/measurement-board/adc-1f-shunt/adc-1f-shunt/adc-1f-shunt.pdf) · [BOM](../../hardware/measurement-board/adc-1f-shunt/BOM.md).
 
 ![ADC PCB - 1-phase shunt variant](img/adc-pcb-1f-shunt.jpg)
 
@@ -48,7 +48,29 @@ All measurement boards share a common safe-side interface (`Goldpin connector`),
 
 ![ADC PCB - 3-phase CT/Rogowski variant](img/adc-pcb-3f-ct.jpg)
 
-> **Isolation note:** On `ADEMA124/127` boards, the identification `EEPROM` connects directly to the ESP32 I2C bus on the Goldpin connector and **must stay on the safe (SELV) ground domain** — never powered from `ISOW7740`'s isolated 3.3 V output (see [ADR-0004](adr/0004-power-architecture.md)).
+> **Isolation note:** On `ADEMA124/127` boards, the identification `EEPROM` connects directly to the ESP32 I2C bus on the inter-board connector and **must stay on the safe (SELV) ground domain** — never powered from `ISOW7740`'s isolated 3.3 V output (see [ADR-0004](adr/0004-power-architecture.md)).
+
+---
+
+## Inter-board connector (`26-pin IDC`, `2×13`, `2.54 mm`)
+
+All Measurement Boards connect to `Main PCB` via a keyed 26-pin IDC box header (Würth **`61202621621`**, ribbon cable `Odd/Even` numbering with `GNDD` interleaved between SPI and I2C lines):
+
+| Odd Pin | Signal | Even Pin | Signal |
+| :---: | :--- | :---: | :--- |
+| 1 | `+5V` | 2 | `+5V` |
+| 3 | `GNDD` | 4 | `GNDD` |
+| 5 | `GNDD` | 6 | `SCLK` |
+| 7 | `GNDD` | 8 | `MISO` |
+| 9 | `GNDD` | 10 | `MOSI` |
+| 11 | `GNDD` | 12 | `~CS` |
+| 13 | `GNDD` | 14 | `~DREADY` |
+| 15 | `~RESET` | 16 | `ADC_DETECT` (tied to `GNDD` on ADC PCB) |
+| 17 | `I2C_SDA` | 18 | `GNDD` |
+| 19 | `I2C_SCL` | 20 | `IRQ1 / STDBY` |
+| 21 | `ZX1` | 22 | `IRQ2` |
+| 23 | `ZX2` | 24 | `IRQ3` |
+| 25 | `ZX3` | 26 | `IRQ4` (optional 4th `ADE9112` `N–PE`) |
 
 ---
 

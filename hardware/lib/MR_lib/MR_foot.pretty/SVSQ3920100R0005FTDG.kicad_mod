@@ -1,0 +1,193 @@
+(footprint "SVSQ3920100R0005FTDG"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Power Metal Strip Resistors 0.005 to 0.2, https://www.vishay.com/docs/30101/wsr.pdf")
+	(tags "SMD Shunt Resistor")
+	(property "Datasheet" "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1773467&DocType=Data%20Sheet&DocLang=English&DocFormat=pdf&PartCntxt=2176799-8"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5a318c5d-15ac-4526-86d9-d776b87ed579")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "SVSQ3920100R0005FTDG"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c26fdbcb-d594-47a2-80bb-0297bcc30976")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Reference" "REF**"
+		(at 0 -4.5 0)
+		(layer "F.SilkS")
+		(uuid "3a27930b-1339-45fd-99b8-70d9deacce3e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "0.5m"
+		(at 0 4.6 0)
+		(layer "F.Fab")
+		(uuid "2b5c6485-5558-441c-8d0d-ebdd2fa99498")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -5.78 -3.6)
+		(end 5.78 -3.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a395f581-4a86-4951-b17d-9e1759450b5b")
+	)
+	(fp_line
+		(start -5.78 3.6)
+		(end 5.78 3.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3a7db73b-afe5-4ac5-b94b-b2edc90860c4")
+	)
+	(fp_line
+		(start -6.8 -3.74)
+		(end -6.8 3.74)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "10a3592f-e199-4275-8a6f-f711b860652d")
+	)
+	(fp_line
+		(start -6.8 -3.74)
+		(end 6.8 -3.74)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "953c59bd-0f83-4c52-9b06-56e5e557517b")
+	)
+	(fp_line
+		(start -6.8 3.74)
+		(end 6.8 3.74)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "1fb6f26b-7c4a-48b7-96af-182aff01c159")
+	)
+	(fp_line
+		(start 6.8 -3.74)
+		(end 6.8 3.74)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a863c51f-0c27-40ce-b842-1a5000b16672")
+	)
+	(fp_line
+		(start -5.78 -3.49)
+		(end -5.78 3.49)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a52ca0ce-7c04-4574-99a9-3f8079264ff3")
+	)
+	(fp_line
+		(start -5.78 -3.49)
+		(end 5.78 -3.49)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "12022bd3-93e2-4b4c-b855-36faa701807f")
+	)
+	(fp_line
+		(start -5.78 3.49)
+		(end 5.78 3.49)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1f1c0e25-3502-4a55-a8ef-94af2e40747a")
+	)
+	(fp_line
+		(start 5.78 -3.49)
+		(end 5.78 3.49)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "405c2050-4471-474a-8b60-a27130971371")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "30f84fc1-6364-4ade-ba3d-638c797992a5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -4.15 0)
+		(size 2.7 6.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "03b5dd93-2a4c-433b-9ac4-1d6c7f7746ef")
+	)
+	(pad "2" smd rect
+		(at 4.15 0)
+		(size 2.7 6.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "92fff851-302d-4787-baa1-32947111a4f2")
+	)
+	(embedded_fonts no)
+	(model "SVSQ3920100R0005FTDG.stp"
+		(offset
+			(xyz 0 -2.6 0.5)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 -0 -0)
+		)
+	)
+)

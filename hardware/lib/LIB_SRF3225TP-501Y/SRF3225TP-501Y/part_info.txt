@@ -1,0 +1,9 @@
+Manufacturer=Bourns
+PartNumber=SRF3225TP-501Y
+PartCategory=Filter
+PackageCategory=Other
+PinCount=4
+Version=2.1
+Released=2024-01-05 11:36:34
+Downloaded=2026-12-16 18:54:20
+3D=Y

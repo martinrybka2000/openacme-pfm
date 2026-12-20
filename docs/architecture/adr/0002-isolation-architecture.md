@@ -1,7 +1,7 @@
 # ADR-0002: Measurement-side isolation (SPI signals + power) for ADEMA124/127
 
 - Status: **proposed**
-- Date: TBD
+- Date: 2026-12-03
 
 ## Context
 

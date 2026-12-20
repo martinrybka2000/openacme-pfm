@@ -1,0 +1,9 @@
+Manufacturer=Kyocera AVX
+PartNumber=KC2016Z16.3840C1KX00
+PartCategory=Crystal or Oscillator
+PackageCategory=Other
+PinCount=4
+Version=1.1
+Released=2023-07-07 07:35:37
+Downloaded=2026-12-06 21:05:47
+3D=Y

@@ -1,0 +1,9 @@
+Manufacturer=Vishay
+PartNumber=SI3474DV-T1-GE3
+PartCategory=Integrated Circuit
+PackageCategory=Small Outline Packages
+PinCount=6
+Version=1.1
+Released=2015-10-05 13:12:42
+Downloaded=2026-12-13 18:27:45
+3D=Y
